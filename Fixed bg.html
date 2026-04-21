@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RH Bakery</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f0f0f;
+scroll-behavior:smooth;
+color:white;
+}
+
+/* scroll progress bar */
+.progress{
+position:fixed;
+top:0;
+left:0;
+height:4px;
+background:#FFD700;
+width:0%;
+z-index:2000;
+}
+
+/* NAVBAR */
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+height:75px;
+display:flex;
+align-items:center;
+padding:0 40px;
+z-index:1000;
+
+background:linear-gradient(90deg,#008000,#FFD700,#000);
+background-size:200% 200%;
+animation:gradientMove 6s ease infinite;
+
+box-shadow:0 0 20px rgba(255,215,0,0.5);
+}
+
+/* logo */
+.logo-img{
+height:55px;
+filter:drop-shadow(0 0 6px #FFD700);
+}
+
+/* nav */
+.nav-links{
+margin-left:auto;
+}
+
+.nav-links a{
+color:#FFD700;
+text-decoration:none;
+margin-left:25px;
+font-weight:bold;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:white;
+text-shadow:0 0 10px #FFD700;
+}
+
+/* mobile button */
+.menu-toggle{
+display:none;
+font-size:28px;
+cursor:pointer;
+color:#FFD700;
+margin-left:auto;
+}
+
+/* HERO */
+.hero{
+margin-top:75px;
+height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.hero img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.45);
+}
+
+.hero-text{
+position:absolute;
+text-align:center;
+}
+
+.hero-text h1{
+font-size:60px;
+color:#FFD700;
+text-shadow:0 0 15px #FFD700;
+}
+
+.hero-text p{
+margin:10px 0;
+}
+
+.hero-text button{
+padding:12px 30px;
+background:#FFD700;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* FEATURE BAR */
+.feature{
+background:#008000;
+color:#FFD700;
+padding:15px;
+text-align:center;
+font-weight:bold;
+}
+
+/* SECTIONS */
+.section{
+padding:80px 20px;
+opacity:0;
+transform:translateY(40px);
+transition:.8s;
+text-align:center;
+}
+
+.section.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.menu{
+background:black;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.card{
+background:#111;
+padding:20px;
+border-radius:15px;
+border:1px solid #FFD700;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px #FFD700;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.card button{
+margin-top:10px;
+padding:8px 15px;
+background:#FFD700;
+border:none;
+border-radius:15px;
+cursor:pointer;
+}
+
+/* CART */
+.cart{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#FFD700;
+color:black;
+padding:15px;
+border-radius:15px;
+font-weight:bold;
+box-shadow:0 0 15px #FFD700;
+}
+
+/* CONTACT */
+.contact{
+background:#111;
+}
+
+.contact input,
+.contact textarea{
+width:100%;
+margin-top:10px;
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+.contact button{
+margin-top:15px;
+padding:12px 25px;
+background:#008000;
+color:#FFD700;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* HOURS */
+.hours{
+background:black;
+color:#FFD700;
+}
+
+/* footer */
+.footer{
+background:black;
+color:#FFD700;
+padding:20px;
+opacity:.6;
+}
+
+/* back to top */
+.topBtn{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#008000;
+color:#FFD700;
+padding:12px;
+border-radius:50%;
+cursor:pointer;
+}
+
+/* whatsapp */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:90px;
+background:#25D366;
+color:white;
+padding:12px;
+border-radius:50%;
+font-size:20px;
+cursor:pointer;
+}
+
+/* animation */
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* mobile */
+@media(max-width:768px){
+
+.nav-links{
+display:none;
+flex-direction:column;
+position:absolute;
+top:75px;
+right:0;
+background:black;
+width:200px;
+padding:20px;
+}
+
+.nav-links.show{
+display:flex;
+}
+
+.menu-toggle{
+display:block;
+}
+
+.hero-text h1{
+font-size:32px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+<img src="C:\Users\avata\Downloads\RNH Logo.png" class="logo-img">
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<div class="nav-links" id="navLinks">
+<a href="#">Home</a>
+<a href="#menu">Menu</a>
+<a href="#hours">Hours</a>
+<a href="#contact">Contact</a>
+</div>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+<img src="bakery-bg.png.png">
+
+<div class="hero-text">
+
+<h1>Island Fresh Baking</h1>
+<p>Bold, Authentic Jamaican Flavour</p>
+
+<button onclick="scrollToSection('menu')">
+View Menu
+</button>
+
+</div>
+
+</div>
+
+<div class="feature">
+Fresh Coco Bread • Authentic Patties • Homemade Taste 🇯🇲
+</div>
+
+<!-- MENU -->
+<div class="section menu" id="menu">
+
+<h2>Popular Items</h2>
+
+<div class="menu-grid">
+
+<div class="card">
+<img src="Bulla.jpeg">
+<h3>Bulla Cake</h3>
+<p>$3.50</p>
+<button onclick="addItem('Bulla Cake')">Add</button>
+</div>
+
+<div class="card">
+<img src="Patty-pic.jpg">
+<h3>Patty</h3>
+<p>$2.50</p>
+<button onclick="addItem('Patty')">Add</button>
+</div>
+
+<div class="card">
+<img src="CocoBread.jpeg">
+<h3>Coco Bread</h3>
+<p>$4.00</p>
+<button onclick="addItem('Coco Bread')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c">
+<h3>Rum Cake</h3>
+<p>$5.00</p>
+<button onclick="addItem('Rum Cake')">Add</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- HOURS -->
+<div class="section hours" id="hours">
+
+<h2>Opening Hours</h2>
+
+<p>Mon – Fri: 7am – 6pm</p>
+<p>Saturday: 8am – 7pm</p>
+<p>Sunday: Closed</p>
+
+</div>
+
+<!-- CONTACT -->
+<div class="section contact" id="contact">
+
+<h2>Contact</h2>
+
+<input placeholder="Name">
+<input placeholder="Phone">
+<textarea placeholder="Order details"></textarea>
+
+<button onclick="alert('Message sent!')">
+Send Message
+</button>
+
+</div>
+
+<div class="footer">
+© 2026 RH Bakery ™
+</div>
+
+<div class="cart" id="cart">
+Cart: 0
+</div>
+
+<div class="topBtn" onclick="scrollToSection('')">
+↑
+</div>
+
+<div class="whatsapp" onclick="alert('Connect WhatsApp API later')">
+💬
+</div>
+
+<script>
+
+/* cart */
+let count=0;
+
+function addItem(item){
+count++;
+document.getElementById("cart").innerText=
+"Cart: "+count;
+}
+
+/* scroll animation */
+const sections=document.querySelectorAll('.section');
+
+window.addEventListener('scroll',()=>{
+
+sections.forEach(sec=>{
+const top=sec.getBoundingClientRect().top;
+
+if(top<window.innerHeight-100){
+sec.classList.add('visible');
+}
+});
+
+/* progress bar */
+let winScroll=document.body.scrollTop||document.documentElement.scrollTop;
+let height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+
+document.getElementById("progress").style.width=(winScroll/height)*100+"%";
+
+});
+
+/* mobile menu */
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("show");
+}
+
+/* smooth scroll */
+function scrollToSection(id){
+
+if(id===""){
+window.scrollTo({top:0,behavior:"smooth"});
+return;
+}
+
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+
+}
+
+</script>
+
+</body>
+</html>
